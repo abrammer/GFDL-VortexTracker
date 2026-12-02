@@ -65,8 +65,7 @@ fi
 
 source ${subdir}/trkrvars.sh
 
-export vitalsdir=${subdir}/archived_vitals
-source ${subdir}/make_tcvitals.sh
+cp ${tcvitals_file} ${wdir}/vitals.${ymdh}
 
 source ${subdir}/namelist.sh 
 

@@ -38,15 +38,15 @@ export radii_width_thresh=15.0
 export depth_of_mslp_for_gen_scan=1.0
 
 # yes/no variables
-export phaseflag='y'
-export structflag='y'
-export ikeflag='y'
-export genflag='y'
-export sstflag='y'
-export shear_calc_flag='y'
+export phaseflag='n'
+export structflag='n'
+export ikeflag='n'
+export genflag='n'
+export sstflag='n'
+export shear_calc_flag='n'
 export gen_read_rh_fields='n'
 export need_to_compute_rh_from_q='y'
-export smoothe_mslp_for_gen_scan='y'
+export smoothe_mslp_for_gen_scan='n'
 export write_vit='n'
 export use_backup_mslp_grad_check='y'
 export use_backup_850_vt_check='y'
@@ -68,7 +68,6 @@ export user_wants_to_track_thick200850='n'
 
 # char value variables
 export phase_scheme='both'    # 'both', 'vtt', or 'cps'
-export basin='al'
 
 # -------------------------------------------------------------------------------------------------
 set +x

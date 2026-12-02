@@ -14,6 +14,7 @@
 
  # Units of time in data file(s) (hours, mins, etc.)
  export lead_time_units='hours'
+ export ncdf_time_units='hours'
 
  # ----- Additional Info -----
  # trkrtype=tracker for known storms, trkrtype=tcgen for genesis runs
@@ -36,6 +37,7 @@
  export vortex_tilt_flag='n'
  export vortex_tilt_parm=''
  export vortex_tilt_allow_thresh=''
+ export file_sequence='onebig'
 # -------------------------------------------------------------------------------------------------
 
 # -------------------------------------------------------------------------------------------------
