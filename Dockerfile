@@ -7,8 +7,9 @@ ENV NetCDF_INCLUDE_DIRS=/opt/views/view/include/
 ARG ROOT=/opt/GFDL-VortexTracker
 
 # Keep the repo layout: the run scripts locate everything relative to it.
+# Only compile/ goes in before the build, so edits to run/ don't trigger a
+# recompile (Docker cache).
 COPY compile ${ROOT}/compile
-COPY run     ${ROOT}/run
 
 # Build; executables land in compile/src_code/exec (gettrk.x, supvit.x, ...).
 RUN mkdir -p ${ROOT}/compile/src_code/build && cd ${ROOT}/compile/src_code/build \
@@ -16,6 +17,8 @@ RUN mkdir -p ${ROOT}/compile/src_code/build && cd ${ROOT}/compile/src_code/build
     && make \
     && make test \
     && make install
+
+COPY run ${ROOT}/run
 
 # What compiletrkr.sh would normally provide to runtrkr.sh:
 #  - work/tmpfiles/compileinputs.txt (paths, compiler, system)
@@ -38,12 +41,18 @@ RUN mkdir -p ${ROOT}/run/work/tmpfiles /out /data \
     && printf '%s\n' \
        'module() { :; }' \
        'export FC=gfortran CC=gcc' \
-       > ${ROOT}/compile/system-envs/gcc/docker.sh
+       > ${ROOT}/compile/system-envs/gcc/docker.sh \
+    && chmod a+rwx ${ROOT}/run/work/tmpfiles /out
+
+# Run unprivileged. The image works for any UID (only tmpfiles and /out are
+# written), so pass --user to match the host owner of the mounted /out.
+USER 1000:1000
 
 # setup_netcdf.sh must run from its own directory (uses $PWD).
 # Expects /data/track_file.nc and /data/tcvitals (set in setup_netcdf.sh).
 # Usage:
-#   docker run --rm -v /path/to/case:/data -v /path/to/out:/out \
+#   docker run --rm --user $(id -u):$(id -g) \
+#     -v /path/to/case:/data:ro -v /path/to/out:/out \
 #     gfdl-vortextracker <yyyymmddhh> <atcfname>
 WORKDIR ${ROOT}/run/scripts/netcdf
 ENTRYPOINT ["./setup_netcdf.sh"]
