@@ -5,8 +5,9 @@
  set -x
  # ----- Model input data info -----
  # Where the data files being stored
- export datadir="/data/"
- export ncdf_filename='track_file.nc'
+ export datadir="/data"
+ export DATA="/out"
+ export ncdf_filename='/data/track_file.nc'
  export tcvitals_file="/data/tcvitals"
 
  export initymdh=${1}  # Initialization forecast date/time matching your data (yyyymmddhh format)
@@ -73,6 +74,31 @@ datatype='${inp_data_type}'
 EOF
 
 export runtrkr=${subdir}/runtrkr.sh
-source ${runtrkr}
+${runtrkr} || exit 1
+
+# runtrkr.sh runs as a child process, so rebuild its wdir here
+# (same definition as in runtrkr.sh: ${workdir}/${atcfname}.${pdy})
+source ${PWD%/*/*}/work/tmpfiles/compileinputs.txt
+wdir=${workdir}/${atcfname}.${initymdh:0:8}
+
+if [ ! -f ${wdir}/trak.${atcfname}.atcfunix.${initymdh} ]; then
+        exit 0
+fi
+while read line;
+do
+    if [ "${line:0:1}" != "T" ]; then
+        basin=${line:0:2};
+        echo ${line}
+        if [ ${trkrtype} == 'tracker' ];then
+            # echo ${DATA}/a${basin,,}${line:4:2}${line:8:4}.${atcfname}.${line:8:10}.dat
+            echo  "${line}" >> ${DATA}/a${basin,,}${line:4:2}${line:8:4}.${atcfname}.${line:8:10}.dat ;
+        else
+            # echo ${DATA}/a${basin,,}${line:5:2}${line:10:4}.${atcfname}.${line:10:10}.dat
+            echo "${line}" >> ${DATA}/a${basin,,}${line:5:2}${line:10:4}.${atcfname}.${line:10:10}.dat
+        fi
+
+    fi;
+done <  ${wdir}/trak.${atcfname}.atcfunix.${initymdh}
+
 set +x
 # -------------------------------------------------------------------------------------------------

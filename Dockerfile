@@ -24,13 +24,14 @@ COPY run ${ROOT}/run
 #  - work/tmpfiles/compileinputs.txt (paths, compiler, system)
 #  - system-envs/<compiler>/<system>.sh (no lmod in the container; libs are
 #    already in the spack view, so `module` is a no-op)
-# workdir=/out puts tracker output in /out/<stamp>/<atcfname>.<yyyymmdd>/.
-RUN mkdir -p ${ROOT}/run/work/tmpfiles /out /data \
+# workdir=/work: run dir is /work/<ATCFNAME>.<yyyymmdd>/ inside the container
+# (discarded with --rm); setup_netcdf.sh copies the final a-deck files to /out.
+RUN mkdir -p ${ROOT}/run/work/tmpfiles /work /out /data \
     && printf '%s\n' \
        "rootdir='${ROOT}'" \
        "rundir='${ROOT}/run'" \
        "scrdir='${ROOT}/run/scripts'" \
-       "workdir='/out'" \
+       "workdir='/work'" \
        "compdir='${ROOT}/compile'" \
        "codedir='${ROOT}/compile/src_code'" \
        "execdir='${ROOT}/compile/src_code/exec'" \
@@ -42,10 +43,12 @@ RUN mkdir -p ${ROOT}/run/work/tmpfiles /out /data \
        'module() { :; }' \
        'export FC=gfortran CC=gcc' \
        > ${ROOT}/compile/system-envs/gcc/docker.sh \
-    && chmod a+rwx ${ROOT}/run/work/tmpfiles /out
+    && chmod -R a+rX ${ROOT}/run \
+    && chmod a+rwx ${ROOT}/run/work/tmpfiles /work /out \
+    && chmod a+w ${ROOT}/run/init_data/leadtimes.txt  # gfortran implicit open of fort.15 is read/write
 
-# Run unprivileged. The image works for any UID (only tmpfiles and /out are
-# written), so pass --user to match the host owner of the mounted /out.
+# Run unprivileged. The image works for any UID (only tmpfiles, /work and
+# /out are written), so pass --user to match the host owner of the mounted /out.
 USER 1000:1000
 
 # setup_netcdf.sh must run from its own directory (uses $PWD).
