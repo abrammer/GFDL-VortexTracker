@@ -19,8 +19,7 @@ if [ ${datatype} = 'grib' ]; then
       ln -s -f ${gribfile}                                fort.11
     fi
 else
-  cp ${datadir}/${ncdf_filename} ${wdir}/.
-  ln -s -f ${ncdf_filename}                               fort.11
+  ln -s -f ${datadir}/${ncdf_filename}                    fort.11
   if [ ${read_separate_land_mask_file} = 'y' ]; then
     ln -s -f ${ncdf_ls_mask_filename}                     fort.17
   fi

@@ -1,56 +1,41 @@
 #!/bin/bash
 
-# print line numbers in std out
-export PS4=' line $LINENO: '
-set -x
-# -------------------------------------------------------------------------------------------------
-# PLEASE READ COMMENTS CAREFULLY BEFORE EDITING THIS FILE
-# For additional instructions, you can find the documentation here:
+ # print line numbers in std out
+ export PS4=' line $LINENO: '
+ set -x
+ # ----- Model input data info -----
+ # Where the data files being stored
+ export datadir="/data/"
+ export ncdf_filename='track_file.nc'
+ export tcvitals_file="/data/tcvitals"
 
-# ----- Model input data info -----
+ export initymdh=${1}  # Initialization forecast date/time matching your data (yyyymmddhh format)
+ export atcfname=${2}  # ATCF name of model (4 char long)
 
-# Where the data files being stored
-export datadir=
+ # Units of time in data file(s) (hours, mins, etc.)
+ export lead_time_units='hours'
 
-# What is the filename of the data
-export ncdf_filename=''
+ # ----- Additional Info -----
+ # trkrtype=tracker for known storms, trkrtype=tcgen for genesis runs
+ export trkrtype='tracker'
 
-# Initialization forecast date/time matching your data (yyyymmddhh format)
-export initymdh=
+ # Variables to declare the model's grid and nesting configurations
+ export modtyp='global'         # 'global' or 'regional'
+ export nest_type='fixed'      # 'moveable' or 'fixed'
 
-# Units of time in data file(s) (hours, mins, etc.)
-export lead_time_units=''           
+ # Set 'use_land_mask' = 'y' AND 'read_serperate_land_mask_file' = 'y' if landmask file is needed.
+ export use_land_mask='n'
+ export read_separate_land_mask_file='n'
+ # Add path to landmask file below if 'y' to above variables, leave blank if 'n'
+ export ncdf_ls_mask_filename=''
 
-# ATCF name of model (4 char long)
-export atcfname=''
-
-# ----- Additional Info -----
-
-# If you already have a tcvitals file, add path and name below.
-# If the file has not been created yet, leave this blank and the make_tcvitals.sh script will create one
-# Please note, our archived vitals information contains data up until 12/18/2025
-export tcvitals_file=
-
-# trkrtype=tracker for known storms, trkrtype=tcgen for genesis runs
-export trkrtype=''
-
-# Variables to declare the model's grid and nesting configurations
-export modtyp=''         # 'global' or 'regional'
-export nest_type=''      # 'moveable' or 'fixed'
-
-# Set 'use_land_mask' = 'y' AND 'read_serperate_land_mask_file' = 'y' if landmask file is needed.
-export use_land_mask=''
-export read_separate_land_mask_file=''
-# Add path to landmask file below if 'y' to above variables, leave blank if 'n'
-export ncdf_ls_mask_filename=''
-
-# If developer would like to include vortex tilt diagnostics;
-# 'vortex_tilt_flag' = 'y'/'n'
-# 'vortex_tilt_parm' = '<tilt_parameter_name>'
-# 'vortex_tilt_allow_thresh' = float
-export vortex_tilt_flag=''
-export vortex_tilt_parm=''
-export vortex_tilt_allow_thresh=''
+ # If developer would like to include vortex tilt diagnostics;
+ # 'vortex_tilt_flag' = 'y'/'n'
+ # 'vortex_tilt_parm' = '<tilt_parameter_name>'
+ # 'vortex_tilt_allow_thresh' = float
+ export vortex_tilt_flag='n'
+ export vortex_tilt_parm=''
+ export vortex_tilt_allow_thresh=''
 # -------------------------------------------------------------------------------------------------
 
 # -------------------------------------------------------------------------------------------------

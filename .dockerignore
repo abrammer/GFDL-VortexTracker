@@ -1,0 +1,9 @@
+.git
+.github
+docs
+**/build
+**/exec
+run/work
+run/scripts/grib
+run/subscripts/grib_*_fileseq.sh
+run/subscripts/archived_vitals

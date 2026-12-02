@@ -25,7 +25,7 @@ export date_stamp=$(date +"%a %b %d %H:%M:%S %Z %Y")
 export today_stamp=$(date +"%b%d-%H.%M%p")
 
 # set wdir path
-export wdir=${workdir}/${today_stamp}/${atcfname}.${pdy}
+export wdir=${workdir}/${atcfname}.${pdy}
 if [ ! -d ${wdir} ]; then mkdir -p ${wdir}; fi
 
 set +x
