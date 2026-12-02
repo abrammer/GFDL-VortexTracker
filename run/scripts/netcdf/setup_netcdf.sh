@@ -90,8 +90,7 @@ do
         basin=${line:0:2};
         echo ${line}
         if [ ${trkrtype} == 'tracker' ];then
-            # echo ${DATA}/a${basin,,}${line:4:2}${line:8:4}.${atcfname}.${line:8:10}.dat
-            echo  "${line}" >> ${DATA}/a${basin,,}${line:4:2}${line:8:4}.${atcfname}.${line:8:10}.dat ;
+            echo  "${line}" | cut -d, -f1-17 >> ${DATA}/a${basin,,}${line:4:2}${line:8:4}.${atcfname}.${line:8:10}.dat ;
         else
             # echo ${DATA}/a${basin,,}${line:5:2}${line:10:4}.${atcfname}.${line:10:10}.dat
             echo "${line}" >> ${DATA}/a${basin,,}${line:5:2}${line:10:4}.${atcfname}.${line:10:10}.dat

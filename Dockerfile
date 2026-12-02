@@ -47,8 +47,6 @@ RUN mkdir -p ${ROOT}/run/work/tmpfiles /work /out /data \
     && chmod a+rwx ${ROOT}/run/work/tmpfiles /work /out \
     && chmod a+w ${ROOT}/run/init_data/leadtimes.txt  # gfortran implicit open of fort.15 is read/write
 
-# Run unprivileged. The image works for any UID (only tmpfiles, /work and
-# /out are written), so pass --user to match the host owner of the mounted /out.
 USER 1000:1000
 
 # setup_netcdf.sh must run from its own directory (uses $PWD).
